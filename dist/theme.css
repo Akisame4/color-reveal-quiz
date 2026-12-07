@@ -1,0 +1,82 @@
+/* 案A：カラーチップ帳 — 紙の色見本帳。白いチップ＋下に割合ラベル */
+:root{--t-bg:#f3efe6;--t-paper:#fffdf8;--t-ink:#1e2230;--t-muted:#5f6472;--t-line:#ddd6c8;--t-red:#e5483b;--t-yellow:#f2b134;--t-green:#2fa36b;--t-blue:#2f6fd6;--t-purple:#8a5cf0;--ui-ink:var(--t-ink);--ui-muted:var(--t-muted);--ui-primary:var(--t-ink);--ui-border:var(--t-line);--ui-surface:var(--t-paper);background:var(--t-bg);color:var(--t-ink)}
+body{background:var(--t-bg);color:var(--t-ink)}
+body:before{content:"";position:fixed;inset:0 0 auto;height:6px;z-index:30;background:linear-gradient(90deg,var(--t-red) 0 20%,var(--t-yellow) 0 40%,var(--t-green) 0 60%,var(--t-blue) 0 80%,var(--t-purple) 0)}
+.brandMark{width:40px;height:40px;border-radius:8px;color:transparent;background:conic-gradient(var(--t-red) 0 25%,var(--t-yellow) 0 50%,var(--t-green) 0 75%,var(--t-blue) 0);box-shadow:inset 0 0 0 3px var(--t-paper),0 0 0 1px var(--t-line)}
+.brand strong{font-size:19px;font-weight:900;letter-spacing:.04em}
+.localBadge{background:var(--t-paper);border:1px solid var(--t-line);color:var(--t-muted)}
+.intro h1{font-weight:900;letter-spacing:-.02em}
+.introCount strong{color:var(--t-ink);font-size:40px}
+.panel,.queueSetup.sessionPanel{background:var(--t-paper);border:1px solid var(--t-line);border-radius:6px;box-shadow:0 1px 0 #00000008,0 10px 24px -18px #1e223040}
+.step{border-radius:4px;color:#fff;font-family:inherit;background:var(--t-blue)}
+.questionPanel .step{background:var(--t-red)}
+.sessionPanel .step{background:var(--t-yellow);color:var(--t-ink)}
+.categoryTabs{background:#efe9dc;border-radius:6px}
+.categoryTabs button[aria-pressed="true"]{color:var(--t-ink);box-shadow:inset 0 -3px 0 var(--t-red),0 1px 3px #0001;border-radius:4px}
+#flagTab[aria-pressed="true"]{box-shadow:inset 0 -3px 0 var(--t-blue),0 1px 3px #0001}
+.candidate{border-radius:4px}
+.candidate:hover{background:#f6f1e6}
+.candidate.active{background:#fff;border-color:var(--t-ink);box-shadow:inset 4px 0 0 var(--t-red)}
+.candidate .tag{background:#efe9dc;color:var(--t-muted);border-radius:3px}
+.candidate .candidateBrief{background:#f6f1e6;color:var(--t-muted)}
+.button{border-radius:6px}
+.button.primary{background:var(--t-ink);color:#fff}
+.button.primary:hover{background:#000}
+.button.secondary{background:#efe9dc;color:var(--t-ink)}
+.button.secondary:hover{background:#e6dfcf}
+.button.ghost{border-color:var(--t-line);color:var(--t-ink)}
+.smallLink,.textButton{color:var(--t-blue)}
+.currentQuestion{background:#f6f1e6;border-radius:6px;border-left:4px solid var(--t-yellow)}
+.saveState{background:#efe9dc;border-radius:4px}
+.catalogPagination button{background:#f6f1e6;border-color:var(--t-line);color:var(--t-ink)}
+.catalogSelect select,.candidateFind input,.answerFields input{border-color:var(--t-line);border-radius:6px}
+.queueItem{background:#fbf8f1;border-color:var(--t-line);border-radius:4px}
+.queueNumber{color:var(--t-red)}
+/* 出題画面 */
+.stageView{background:var(--t-bg);color:var(--t-ink)}
+.presenterBanner{background:var(--t-paper);border:1px solid var(--t-line);border-left:5px solid var(--t-yellow);border-radius:6px}
+.presenterBanner strong,.presenterBanner .presenterAnswer{color:var(--t-ink)}
+.stageHeader p,.stageHeader p span{color:var(--t-muted)}
+.stageHeader h1{font-weight:900}
+.stageProgress{background:var(--t-ink);color:#fff;border-radius:4px}
+.stageArt,.trialArt{border-radius:6px;border-color:#00000022}
+.presenterTrial{background:var(--t-paper);border:1px dashed #b9ae98;border-radius:6px}
+.trialChip{border-color:var(--t-line);border-radius:4px;background:#fff}
+.trialChip[aria-pressed="true"]{border-color:var(--t-ink);background:#f6f1e6}
+.stageControls{background:var(--t-paper);border-color:var(--t-line);border-radius:6px}
+.stageControls button{border-color:var(--t-line);border-radius:4px;color:var(--t-ink);background:#fff}
+.stageControls button:hover{background:#f6f1e6}
+.stageControls #nextQuestionBtn:not(:disabled){background:var(--t-ink);border-color:var(--t-ink)}
+/* カラーチップ：白い台紙＋下に割合 */
+.stageChip{height:auto;aspect-ratio:auto;display:flex;flex-direction:column;padding:6px 6px 0;border:1px solid #00000014;border-radius:3px;background:#fff;box-shadow:0 2px 0 #0000000d,0 8px 18px -12px #1e223066}
+.stageChip .stageSwatch{flex:none;height:64px;border-radius:1px;border:0}
+.stageChip:after{content:"";display:block;height:26px}
+.stageShare{left:10px;right:auto;bottom:5px;padding:0;background:none;box-shadow:none;color:var(--t-ink);font-size:15px;font-weight:900;letter-spacing:.02em}
+.stageChip.revealed{opacity:1}
+.stageChip.revealed .stageSwatch{opacity:.35}
+.stageChip.revealed:after{content:"✓";position:absolute;right:8px;bottom:4px;top:auto;width:auto;height:auto;background:none;color:var(--t-green);font-size:16px;font-weight:900}
+.answerCard{background:var(--t-ink);color:#fff;border-radius:4px}
+.answerCard span{color:var(--t-yellow)}
+/* 回答者画面 */
+.audienceView{background:var(--t-bg)}
+.audienceView .stageArt{border-radius:6px}
+.audienceView .stageChip{height:auto;padding:clamp(4px,.6vw,8px) clamp(4px,.6vw,8px) 0;border-radius:3px}
+.audienceView .stageChip .stageSwatch{height:clamp(40px,7vh,80px)}
+.audienceView .stageChip:after{height:clamp(22px,3.6vh,36px)}
+.audienceView .stageShare{left:clamp(8px,.9vw,14px);right:auto;bottom:clamp(3px,.6vh,7px);padding:0;font-size:clamp(13px,1.7vw,22px)}
+.audienceView .answerCard{background:var(--t-ink);padding:6px 28px;border-radius:4px}
+.audienceView .answerCard strong{color:#fff}
+@media(max-width:550px){.stageChip .stageSwatch{height:40px}.stageChip:after{height:22px}.stageShare{left:6px;font-size:12px;bottom:4px}.stageChip.revealed:after{right:5px;font-size:13px}}
+/* 調整パネル */
+.adjustDetails .step{background:var(--t-purple)}
+.settingsRow,.artGuide{background:#f6f1e6;border-color:var(--t-line);border-radius:6px}
+.settingsRow strong{color:var(--t-ink)}
+.settingsRow input{accent-color:var(--t-ink)}
+.previewSurface{border-radius:6px}
+.setupColor{border-color:var(--t-line);border-radius:4px}
+.setupColor.selected{border-color:var(--t-ink);box-shadow:0 0 0 2px #1e22301a}
+.setupColorButtons button{background:#f3eee3;color:var(--t-ink);border-radius:4px}
+.setupColorButtons button.isOn{background:var(--t-ink);color:#fff}
+.adjustActions .button.isActive{background:var(--t-yellow)}
+.colorDot,.trialSwatch{border-radius:3px}
+.siteNote a,.stageCredit a,.artGuideNote a{color:var(--t-blue)}
