@@ -1,0 +1,17 @@
+{
+  "package": "color-reveal-quiz",
+  "edition": "portable-1",
+  "based_on_published_version": 12,
+  "source_commit": "0a94c878ce7a7f05beb0b2c3b474ddd2fcc699a8",
+  "packaged_date_jst": "2026-11-29",
+  "questions": 1364,
+  "emoji": 1109,
+  "flags": 255,
+  "example_questions": 50,
+  "verification": {
+    "regression_tests_passed": 11,
+    "browser_smoke_test": "Chrome over HTTP",
+    "direct_file_launch": "not executed: browser protocol policy",
+    "native_windows_macos_launch": "not executed"
+  }
+}

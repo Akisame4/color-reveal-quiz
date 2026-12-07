@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f3ec">
+  <title>色が戻るクイズ｜絵文字と国旗</title>
+  <meta name="description" content="絵文字や国旗の色を一色ずつ元の場所へ戻して答えを当てるクイズ用ツール">
+  <link rel="stylesheet" href="style.css?v=14">
+  <link rel="stylesheet" href="ui-polish.css?v=3">
+  <script src="bundle-data.js"></script>
+  <script src="app.js?v=16-portable1" defer></script>
+</head>
+<body>
+  <a class="skipLink" href="#queueHeading">出題の準備へ移動</a>
+  <main id="setupView" class="appShell">
+    <header class="topbar">
+      <div class="brand"><span class="brandMark" aria-hidden="true">●</span><div><strong>色が戻るクイズ</strong><small>出題者の準備画面</small></div></div>
+      <span class="localBadge">絵文字・国旗・手元のPNGに対応</span>
+    </header>
+    <section class="intro">
+      <div><h1>問題を選んで、出題を始める。</h1><p>1問だけでも、リストに並べて連続出題でも。色の調整は必要なときだけ開けます。</p></div>
+      <div class="introCount"><div><strong id="totalCount">1364</strong><span>問</span></div><em id="introBreakdown">絵文字1109問＋旗255問</em></div>
+    </section>
+
+    <div class="setupGrid">
+      <aside class="panel questionPanel">
+        <div class="panelHead"><span class="step">01</span><div><h2>問題を選ぶ</h2><p id="catalogSummary">すぐに出題できる1364問</p></div></div>
+        <div class="categoryTabs" role="group" aria-label="問題の種類">
+          <button id="emojiTab" type="button" aria-pressed="true">絵文字 <span id="emojiCount">1109</span></button>
+          <button id="flagTab" type="button" aria-pressed="false">旗 <span id="flagCount">255</span></button>
+        </div>
+        <div class="candidateFind"><input id="candidateSearch" name="question-search" type="search" placeholder="問題名・キーワードで探す…" aria-label="問題名・キーワードで探す" autocomplete="off"><span id="candidateCount" role="status" aria-live="polite">読み込み中</span></div>
+        <div class="catalogFilters"><label for="candidateGenre">ジャンル・地域</label><div class="catalogSelect"><select id="candidateGenre" name="question-genre"><option value="">すべてのジャンル</option></select></div><button id="clearCatalogFiltersBtn" class="smallLink" type="button" hidden>絞り込みを解除</button></div>
+        <nav id="catalogPagination" class="catalogPagination" aria-label="問題一覧のページ" hidden><button id="catalogPrevBtn" type="button" disabled>前へ</button><span id="catalogPageStatus" role="status" aria-live="polite"></span><button id="catalogNextBtn" type="button">次へ</button></nav>
+        <div id="candidateList" class="candidateList" aria-label="答え候補一覧"></div>
+      </aside>
+
+      <section class="workArea">
+        <section class="panel queueSetup sessionPanel" aria-labelledby="queueHeading">
+          <div class="panelHead"><span class="step">02</span><div><h2 id="queueHeading" tabindex="-1">出題を準備する</h2><p>選択中の1問、またはリストの先頭から出題</p></div></div>
+          <div class="currentQuestion"><div><span>選択中の問題</span><strong id="queueCurrentAnswer">読み込み中…</strong></div><button id="addQueueBtn" class="button secondary" type="button" disabled>今の問題を追加</button></div>
+          <p id="busyNote" class="busyNote" role="status" aria-live="polite"></p>
+          <div class="queueHeading"><div><strong>連続出題リスト</strong><span id="queueCount">0問</span></div><div class="queueHeadingActions"><button id="undoQueueBtn" class="smallLink" type="button" aria-label="出題リストの変更を元に戻す" disabled>元に戻す</button><button id="clearQueueBtn" class="smallLink dangerLink" type="button" hidden>すべて外す</button></div></div>
+          <ol id="queueList" class="queueList" aria-label="出題順"></ol>
+          <p id="queueEmpty" class="queueEmpty">現在の問題をそのまま出題できます。複数問なら「今の問題を追加」を繰り返してください。</p>
+          <div class="queueFileActions">
+            <button id="saveQueueBtn" class="button ghost" type="button" disabled>出題リストを保存</button>
+            <button id="openQueueBtn" class="button ghost" type="button" aria-controls="queueInput">保存したリストを開く</button>
+            <input id="queueInput" type="file" accept=".json,application/json" hidden>
+          </div>
+          <div class="bottomActions sessionActions"><span id="queueSaveState" class="saveState" role="status" aria-live="polite">リストは空です</span><button id="startBtn" class="button primary" type="button" disabled>出題画面へ →</button></div>
+          <p class="saveHint">次回も使う出題順は「出題リストを保存」でファイルに保存してください。</p>
+        </section>
+
+        <section class="panel sourcePanel" aria-labelledby="sourceHeading">
+          <div class="panelHead"><span class="step">03</span><div><h2 id="sourceHeading">画像・正解を設定</h2><p>用意した問題を使う場合は、そのままで大丈夫です</p></div></div>
+          <div class="uploadRow">
+            <button id="uploadPngBtn" class="button secondary" type="button" aria-controls="pngInput">PNGを読み込む</button>
+            <input id="pngInput" type="file" accept="image/png" hidden>
+            <button id="openProjectBtn" class="button ghost" type="button" aria-controls="projectInput">保存した問題を開く</button>
+            <input id="projectInput" type="file" accept=".json,application/json" hidden>
+            <span id="fileStatus" class="fileStatus">画像を読み込んでいます…</span>
+          </div>
+          <div class="answerFields">
+            <label>正解 <input id="answerInput" name="answer" type="text" autocomplete="off" placeholder="例：りんご"></label>
+            <label>許容する別名 <input id="aliasesInput" name="aliases" type="text" autocomplete="off" placeholder="例：リンゴ、林檎"></label>
+          </div>
+          <div class="artGuide" id="artGuide" hidden>
+            <div class="artGuideHead"><strong id="artGuideTitle"></strong><button id="copyPromptBtn" class="smallLink" type="button">図案メモをコピー</button></div>
+            <p id="artGuideWhy"></p>
+            <div id="artGuidePalette" class="artGuidePalette"></div>
+            <textarea id="promptText" class="promptText" aria-label="図案メモ" readonly hidden></textarea>
+            <p class="artGuideNote"><span id="artGuideLicense"></span> <a id="artGuideSource" target="_blank" rel="noopener noreferrer">素材の出典</a></p>
+          </div>
+          <div class="sourceFooter"><button id="saveProjectBtn" class="button ghost" type="button">この問題の設定を保存</button></div>
+        </section>
+
+        <details class="panel adjustDetails" id="advancedSettings">
+          <summary><span class="step">04</span><span class="detailsTitle"><strong>色分け・プレビューを調整</strong><small>色数の変更、分割・結合、表示の試し見</small></span><span class="detailsChevron" aria-hidden="true">⌄</span></summary>
+          <div class="adjustPanel">
+            <div class="settingsRow">
+              <label for="groupCount">自動で分ける色数 <strong id="groupCountValue">3</strong></label>
+              <input id="groupCount" type="range" min="2" max="12" value="3">
+              <button id="regroupBtn" class="button secondary" type="button">色分けをやり直す</button>
+            </div>
+            <div class="canvasPair">
+              <div class="canvasColumn"><div class="canvasCaption"><strong>元の画像</strong><span>色を分けるときはここをクリック</span></div><div class="previewSurface"><canvas id="sourceCanvas" aria-label="元画像"></canvas></div></div>
+              <div class="canvasColumn"><div class="canvasCaption"><strong>出題前プレビュー</strong><button id="clearPreviewBtn" class="smallLink" type="button">表示をリセット</button></div><div class="previewSurface"><canvas id="previewCanvas" aria-label="色を戻したときの見え方"></canvas></div></div>
+            </div>
+            <div class="paletteHead"><strong>色見本</strong><span>「試す」でプレビューに表示</span></div>
+            <div id="setupPalette" class="setupPalette"></div>
+            <div class="adjustActions">
+              <button id="splitBtn" class="button secondary" type="button">選択中の色を分ける</button>
+              <button id="mergeBtn" class="button secondary" type="button">選択中の色をまとめる</button>
+              <p id="adjustHint">色見本の「対象」を押すと、分割や結合の対象を選べます。</p>
+            </div>
+          </div>
+        </details>
+      </section>
+    </div>
+    <p class="siteNote">絵文字・追加した旗の画像：<a href="https://github.com/jdecked/twemoji" target="_blank" rel="noopener noreferrer">Twemoji</a>（<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>）。画像の色を解析して色別に表示しています。動画に使うときは概要欄にも出典を載せてください。<button id="copyCreditBtn" class="smallLink" type="button">動画用クレジットをコピー</button><br>旗には国・地域・組織の図案が含まれます。同じ画像の旗は別名をまとめています。日本・スウェーデン・ドイツ・フランスの4問は図案を参照した試作画像です。問題名・検索語の一部は<a href="https://cldr.unicode.org/" target="_blank" rel="noopener noreferrer">Unicode CLDR</a>をもとにしています（<a href="licenses/UNICODE-LICENSE.txt" target="_blank" rel="noopener noreferrer">Unicode License V3</a>）。</p>
+  </main>
+
+  <main id="stageView" class="stageView" hidden>
+    <div class="presenterBanner"><div><strong>出題者の操作画面</strong><span id="audienceStatus" role="status">回答者用ウィンドウを画面共有してください。</span><span id="presenterAnswer" class="presenterAnswer"></span></div><button id="openAudienceBtn" class="button secondary" type="button">回答者用ウィンドウを開く</button></div>
+    <header class="stageHeader"><div><p>色が戻るクイズ <span id="stageQueueIndicator"></span></p><h1 id="stageQuestion">何の絵文字でしょう？</h1></div><div id="stageProgress" class="stageProgress" role="status" aria-live="polite">① パレット</div></header>
+    <div class="presenterPreviewGrid">
+      <section class="livePreview" aria-labelledby="livePreviewHeading">
+        <h2 id="livePreviewHeading" class="previewHeading">回答者への表示</h2>
+        <div class="stageArt"><canvas id="stageCanvas" aria-label="回答者にも表示されるクイズ画像"></canvas></div>
+        <div class="stageCue"><p id="stageInstruction" aria-live="polite">まずは使われている色を見てください。</p><button id="showSharesBtn" class="button primary" type="button">色の割合を表示</button></div>
+        <div id="stagePalette" class="stagePalette" aria-label="回答者にも反映する色の操作"></div>
+        <div id="answerCard" class="answerCard" role="status" aria-live="polite" hidden><span>正解</span><strong id="answerText"></strong></div>
+      </section>
+      <section class="presenterTrial" aria-labelledby="trialHeading" aria-describedby="trialHint">
+        <div class="trialHeading"><h2 id="trialHeading">操作画面だけの試し見</h2><span id="trialProgress" role="status" aria-live="polite">0 / 0色</span></div>
+        <p id="trialHint">色を押して見え方を確認できます。回答者には反映されません。</p>
+        <div class="trialArt"><canvas id="trialCanvas" aria-label="回答者には共有されない色の試し見"></canvas></div>
+        <div id="trialPalette" class="trialPalette" role="group" aria-label="操作画面だけで色を試す"></div>
+        <div class="trialControls"><button id="trialRevealBtn" class="button secondary" type="button">すべて試す</button><button id="trialResetBtn" class="button ghost" type="button" disabled>試し見をリセット</button></div>
+      </section>
+    </div>
+    <nav class="stageControls" aria-label="出題者の操作">
+      <button id="prevQuestionBtn" type="button">← 前の問題</button>
+      <button id="nextQuestionBtn" type="button">次の問題 →</button>
+      <button id="undoBtn" type="button">一つ戻す</button>
+      <button id="resetBtn" type="button">最初から</button>
+      <button id="revealBtn" type="button">完成した絵を表示</button>
+      <button id="answerBtn" type="button">正解を表示</button>
+      <button id="fullscreenBtn" type="button">全画面</button>
+      <button id="backBtn" type="button">準備に戻る</button>
+    </nav>
+    <p class="presenterHint">← →：前／次の問題（どちらのウィンドウでも操作可）。切り替えると色と正解の表示はリセットされます。<br>画面共有は「回答者用画面」のウィンドウを選択。回答者用画面をダブルクリックすると全画面になります。</p>
+    <p id="stageCredit" class="stageCredit">絵文字画像：<a href="https://github.com/jdecked/twemoji" target="_blank" rel="noopener noreferrer">Twemoji</a>（<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>）</p>
+  </main>
+</body>
+</html>

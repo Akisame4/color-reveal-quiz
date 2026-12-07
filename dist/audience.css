@@ -1,0 +1,14 @@
+.audienceView{display:flex;height:100vh;height:100dvh;min-height:0;overflow:hidden;padding:clamp(14px,2.2vw,32px);gap:clamp(8px,1.2vh,14px)}
+.audienceHeader{flex:none;display:flex;align-items:center;justify-content:flex-end;min-height:20px;color:#7a8881;font-size:clamp(12px,1.2vw,16px);font-variant-numeric:tabular-nums;letter-spacing:.08em}
+.audienceView .stageArt{flex:1;min-height:0;margin:0;padding:0;border:0;border-radius:12px;background:#8b918e}
+.audienceView .stageArt img{display:block;width:100%;height:100%;max-width:900px;min-height:0;object-fit:contain;image-rendering:pixelated}
+.audienceView .stagePalette{flex:none;max-width:1200px;grid-template-columns:repeat(var(--palette-count,4),minmax(0,1fr));gap:clamp(6px,1vw,12px)}
+.audienceView .stageChip{height:clamp(52px,9vh,98px);pointer-events:none;box-shadow:none;border:0;border-radius:9px;padding:4px}
+.audienceView .stageChip.revealed{opacity:1}
+.audienceView .stageShare{font-size:clamp(12px,1.5vw,20px);right:7px;bottom:7px;padding:5px 6px}
+.audienceView .answerCard{flex:none;margin:0 auto;padding:0;background:transparent;max-width:100%;overflow-wrap:anywhere}
+.audienceView .answerCard strong{font-size:clamp(21px,2.5vw,34px)}
+.audienceView .stageCredit{flex:none;margin:0;text-align:center;font-size:clamp(9px,.85vw,11px)}
+.audienceView .stageCredit a{color:#8a9690;text-decoration:none}
+@media(max-width:800px){.audienceView .stagePalette{grid-template-columns:repeat(auto-fit,minmax(80px,1fr))}.audienceView .stageChip{height:55px}}
+@media(max-width:500px){.audienceView{padding:12px;gap:8px;min-height:400px}.audienceView .stagePalette{grid-template-columns:repeat(auto-fit,minmax(65px,1fr))}.audienceView .stageChip{height:48px}}

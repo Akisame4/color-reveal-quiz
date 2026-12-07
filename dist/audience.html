@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f7f1">
+  <title>回答者用画面｜色が戻るクイズ</title>
+  <link rel="stylesheet" href="style.css?v=13">
+  <link rel="stylesheet" href="audience.css?v=4">
+  <script src="audience.js?v=3" defer></script>
+</head>
+<body>
+  <main class="stageView audienceView">
+    <header class="audienceHeader"><span id="audienceNumber"></span><span id="audienceWaiting" role="status">準備中</span></header>
+    <div class="stageArt"><img id="audienceImage" alt="少しずつ表示されるクイズ画像" hidden></div>
+    <div id="audiencePalette" class="stagePalette" aria-label="画像に使われている色"></div>
+    <div id="audienceAnswer" class="answerCard" role="status" aria-label="正解" aria-live="polite" hidden><strong id="audienceAnswerText"></strong></div>
+    <p id="audienceCredit" class="stageCredit" hidden><a href="https://github.com/jdecked/twemoji" target="_blank" rel="noopener noreferrer">Twemoji</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a></p>
+  </main>
+</body>
+</html>
