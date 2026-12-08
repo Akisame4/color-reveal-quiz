@@ -4,7 +4,7 @@
 【最初にすること】
 1. ZIPを「すべて展開」してください。ZIPの中から直接起動しないでください。
 2. 展開した color-reveal-quiz フォルダの START.html をChromeで開いてください。
-3. 問題を選び、「出題画面へ」を押してください。
+3. 問題を選び、「この問題を出題する →」を押してください。
 
 START.htmlを開くだけで使えます。アプリの利用にPython・Node.js・ChatGPTのアカウントは不要です。
 Windowsでは「起動_Windows.bat」、Macでは「起動_macOS.command」からも開けます。

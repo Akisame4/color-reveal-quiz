@@ -472,7 +472,7 @@ function renderQueue(){
   $("queueEmpty").hidden=state.playlist.length>0;
   $("clearQueueBtn").hidden=state.playlist.length===0;
   $("saveQueueBtn").disabled=state.playlist.length===0;
-  $("startBtn").textContent=state.playlist.length?"出題リストを開始 →":"出題画面へ →";
+  $("startBtn").hidden=!state.playlist.length;
   renderQueueStatus();syncCurrentQuestion();
   state.playlist.forEach((item,index)=>{
     const row=document.createElement("li");row.className="queueItem";
@@ -709,5 +709,29 @@ window.addEventListener("message",event=>{
 window.addEventListener("beforeunload",event=>{
   if(!queueHasUnsavedChanges())return;
   event.preventDefault();event.returnValue="";
+});
+// 準備画面の「選んだ問題」表示と、出題画面のボタン整理
+const heroCanvas=$("heroCanvas"),heroCtx=heroCanvas.getContext("2d");
+function renderHero(){
+  const ready=!!state.pixels&&!!state.labels;
+  if(ready){heroCanvas.width=sourceCanvas.width;heroCanvas.height=sourceCanvas.height;heroCtx.drawImage(sourceCanvas,0,0);}
+  heroCanvas.hidden=!ready;
+  const root=$("heroPalette");root.replaceChildren();
+  const total=state.groups.reduce((n,g)=>n+g.count,0);
+  state.groups.forEach((group,i)=>{
+    const chip=document.createElement("span");chip.className="heroChip";
+    const sw=document.createElement("i");sw.style.background=hex(group.rgb);
+    const label=document.createElement("small");label.textContent=formatShare(group.count,total);
+    chip.title=`色 ${i+1}`;chip.append(sw,label);root.append(chip);
+  });
+}
+const baseRenderAll=renderAll;
+renderAll=function(){baseRenderAll();renderHero();};
+const baseRenderStage=renderStage;
+renderStage=function(){baseRenderStage();$("queueNav").hidden=state.playlistIndex<0;};
+new MutationObserver(()=>{$("startSingleBtn").disabled=$("startBtn").disabled;renderHero();}).observe($("startBtn"),{attributes:true,attributeFilter:["disabled"]});
+$("startSingleBtn").addEventListener("click",()=>{
+  if(state.busy||state.navigating||!state.labels)return;
+  openAudienceWindow();state.playlistIndex=-1;beginStage();
 });
 renderQueue();init();
